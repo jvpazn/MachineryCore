@@ -1,6 +1,8 @@
 from colorama import Fore, Back, Style, just_fix_windows_console
 from random import randint
 from time import sleep
+from random import choice
+
 
 just_fix_windows_console()
 
@@ -10,6 +12,13 @@ modeloServantCog = ["COLORAMA","ANASAN","EXPER"]
 Milo = {
     "name": "Milo",
     "proeficiency": None,
+    "sffinities":{None},
+    "skills":
+    {
+        "physical":{None},
+        "spells":{None},
+        "other":{None},
+    },
 
     "hp": 3,
     "max_hp": 3,
@@ -22,6 +31,98 @@ Milo = {
         "vel": 3
     }
 }
+
+
+magiaPrefix = {
+    "Lâmina": {
+        "Custo": 5,
+        "dano": 5,
+        "uso": 0
+    },
+
+    "Impacto": {
+        "Custo": 12,
+        "dano": 10,
+        "uso": 0
+    },
+
+    "Disparo": {
+        "Custo": 8,
+        "dano": 7,
+        "uso": 0
+    },
+
+    "Explosão": {
+        "Custo": 22,
+        "dano": 15,
+        "uso": 0
+    },
+
+    "Rajada": {
+        "Custo": 3,
+        "dano": 4,
+        "uso": 0
+    },
+
+    "Invocação": {
+        "Custo": 16,
+        "dano": 12,
+        "uso": 0
+    }
+}
+
+magiaSufix = {
+    "Jade": {
+        "Custo": 5,
+        "dano": 3,
+        "uso": 0,
+    },
+
+    "Crisoberilo": {
+        "Custo": 8,
+        "dano": 7,
+        "uso": 0,
+    },
+
+    "Safira": {
+        "Custo": 6,
+        "dano": 5,
+        "uso": 0,
+    },
+
+    "GranadaESP": {
+        "Custo": 10,
+        "dano": 9,
+        "uso": 0,
+    },
+
+    "Sodalita": {
+        "Custo": 7,
+        "dano": 4,
+        "uso": 0,
+    },
+
+    "Rubi": {
+        "Custo": 9,
+        "dano": 8,
+        "uso": 0,
+    },
+
+    "Tanzanita": {
+        "Custo": 8,
+        "dano": 6,
+        "uso": 0,
+    }
+}
+
+
+def generateRandomMagicSkill():
+    prefix = choice(list(magiaPrefix.keys()))
+    sufix = choice(list(magiaSufix.keys()))
+
+    magiaName = f"{prefix} de {sufix}"
+
+    
 
 def createChar():
     global Milo
@@ -186,4 +287,4 @@ def createChar():
             
     
 
-createChar()
+generateRandomMagicSkill()
