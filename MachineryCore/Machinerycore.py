@@ -203,9 +203,9 @@ def createChar():
 
     while not proeficiencyChosen:
         print("Você prefere ser um Milo que utiliza armas (1) ou técnicas de mana? (2)")
-        choice = input("> ")
+        escolha = input("> ")
 
-        if choice == "1":
+        if escolha == "1":
             print("Vai com armas físicas, né? Digite 1 novamente para confirmar.")
             confirm = input("> ")
 
@@ -213,7 +213,7 @@ def createChar():
                 proeficiencyChosen = True
                 Milo["proeficiency"] = "fisica"
 
-        elif choice == "2":
+        elif escolha == "2":
             print("Prefere utilizar técnicas de mana? Digite 2 novamente para confirmar.")
             confirm = input("> ")
 
