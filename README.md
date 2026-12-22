@@ -12,7 +12,7 @@ Mas bem, todo projeto merece um pouco de lore.
 
 ## 📖 Um pouco de história...
 
-Em um mundo onde mentes similares às humanas são manufaturadas para servir como escravas da gigantesca corporação **ServantCog Corp. (scC)**, uma instituição chamada **TFR** decidiu que já estava na hora de acabar com isso.
+Em um mundo onde mentes similares às humanas são manufaturadas para servir como escravas da gigantesca corporação **ServantCog Corp. (scC)**, uma instituição chamada **Technology Freedom Rebellion (TFR)** decidiu que já estava na hora de acabar com isso.
 
 Essas mentes artificiais são submetidas a trabalhos exaustivos, sem liberdade, sem aspirações e sem qualquer perspectiva de futuro. Seres que existem em algum lugar entre a inteligência artificial e a consciência humana, mas que são tratados como meras ferramentas descartáveis.
 
