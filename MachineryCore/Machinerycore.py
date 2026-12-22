@@ -7,12 +7,12 @@ from random import choice
 just_fix_windows_console()
 
 nomesServantCog = ["Jade","Crisoberilo","Safira","GranadaESP","Sodalita","Rubi","Tanzanita"]
-modeloServantCog = ["COLORAMA","ANASAN","EXPER"]
+modeloServantCog = ["COLORAMA","ANASAN","EXPER","DSTR","RAND","SLUM","LEAD"]
 
 Milo = {
     "name": "Milo",
     "proeficiency": None,
-    "sffinities":{None},
+    "affinities":{None},
     "skills":
     {
         "physical":{None},
@@ -122,6 +122,7 @@ magiaSufix = {
         "uso": 0,
     }
 }
+    # Criar magia aleatoria
 
 
 def generateRandomMagicSkill():
@@ -136,6 +137,23 @@ def generateRandomMagicSkill():
     MagiaGerada = {magiaName : {"Custo":magiacusto, "dano":magiaDano, "uso":0}}
 
     return MagiaGerada
+
+    # Criar magia aleatoria com afinidade
+
+def generateRandomMagicChosenSkill(ElementoSelecionado):
+    prefix = choice(list(magiaPrefix.keys()))
+    sufix = list(magiaSufix.keys())[int(ElementoSelecionado)]
+
+    magiaName = f"{prefix} de {sufix}"
+    magiacusto = (magiaPrefix[prefix]["Custo"] + magiaSufix[sufix]["Custo"])//2
+    magiaDano = (magiaPrefix[prefix]["dano"] + magiaSufix[sufix]["dano"])//2
+
+
+    MagiaGerada = {magiaName : {"Custo":magiacusto, "dano":magiaDano, "uso":0}}
+
+    return MagiaGerada
+
+    # Criar personagem
 
 def createChar():
     global Milo
@@ -200,6 +218,7 @@ def createChar():
     sleep(3)
     
     proeficiencyChosen = False
+    AffinityChosen = False
 
     while not proeficiencyChosen:
         print("Você prefere ser um Milo que utiliza armas (1) ou técnicas de mana? (2)")
@@ -214,15 +233,81 @@ def createChar():
                 Milo["proeficiency"] = "fisica"
 
         elif escolha == "2":
-            print("Prefere utilizar técnicas de mana? Digite 2 novamente para confirmar.")
-            confirm = input("> ")
+                print("Prefere utilizar técnicas de mana? Digite 2 novamente para confirmar.")
+                confirm = input("> ")
 
-            if confirm == "2":
-                proeficiencyChosen = True
-                Milo["proeficiency"] = "magica"
+                if confirm == "2":
+                    proeficiencyChosen = True
+                    Milo["proeficiency"] = "magica"
 
         else:
             print("Escolha inválida. Tente novamente.")
+
+    if Milo["proeficiency"] == "magica":
+        while not AffinityChosen:
+            print("Por favor escolha uma afinidade mágica:")
+            print('''
+1 - Jade
+2 - Crisoberilo
+3 - Safira
+4 - GranadaESP
+5 - Sodalita
+6 - Rubi
+7 - Tanzanita
+    ''')
+            escolha = input("> ")
+
+            if escolha == "1":
+                print("Vai seguir com a afinidade de Magias de Jade? Digite 1 para confirmar.")
+                confirm = input("> ")
+                if confirm == "1":
+                    AffinityChosen = True
+                    Milo["affinities"] = "Jade"
+
+            elif escolha == "2":
+                print("Vai seguir com a afinidade de Magias de Crisoberilo? Digite 2 para confirmar.")
+                confirm = input("> ")
+                if confirm == "2":
+                    AffinityChosen = True
+                    Milo["affinities"] = "Crisoberilo"
+
+            elif escolha == "3":
+                print("Vai seguir com a afinidade de Magias de Safira? Digite 3 para confirmar.")
+                confirm = input("> ")
+                if confirm == "3":
+                    AffinityChosen = True
+                    Milo["affinities"] = "Safira"
+
+            elif escolha == "4":
+                print("Vai seguir com a afinidade de Magias de GranadaESP? Digite 4 para confirmar.")
+                confirm = input("> ")
+                if confirm == "4":
+                    AffinityChosen = True
+                    Milo["affinities"] = "GranadaESP"
+
+            elif escolha == "5":
+                print("Vai seguir com a afinidade de Magias de Sodalita? Digite 5 para confirmar.")
+                confirm = input("> ")
+                if confirm == "5":
+                    AffinityChosen = True
+                    Milo["affinities"] = "Sodalita"
+
+            elif escolha == "6":
+                print("Vai seguir com a afinidade de Magias de Rubi? Digite 6 para confirmar.")
+                confirm = input("> ")
+                if confirm == "6":
+                    AffinityChosen = True
+                    Milo["affinities"] = "Rubi"
+
+            elif escolha == "7":
+                print("Vai seguir com a afinidade de Magias de Tanzanita? Digite 7 para confirmar.")
+                confirm = input("> ")
+                if confirm == "7":
+                    AffinityChosen = True
+                    Milo["affinities"] = "Tanzanita"
+
+            else:
+                print("Escolha invalida")
 
     sleep(3)
     print(f"Legal, você escolheu ter proficiência {Milo['proeficiency']}!")
@@ -299,4 +384,4 @@ def createChar():
 
             
     
-print(generateRandomMagicSkill())
+print(generateRandomMagicChosenSkill(2))
