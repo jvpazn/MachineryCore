@@ -68,7 +68,15 @@ magiaPrefix = {
         "Custo": 16,
         "dano": 12,
         "uso": 0
+    },
+
+    "Tumulo": {
+        "Custo": 40,
+        "dano": 32,
+        "uso": 0
     }
+
+
 }
 
 magiaSufix = {
@@ -121,8 +129,13 @@ def generateRandomMagicSkill():
     sufix = choice(list(magiaSufix.keys()))
 
     magiaName = f"{prefix} de {sufix}"
+    magiacusto = (magiaPrefix[prefix]["Custo"] + magiaSufix[sufix]["Custo"])//2
+    magiaDano = (magiaPrefix[prefix]["dano"] + magiaSufix[sufix]["dano"])//2
 
-    
+
+    MagiaGerada = {magiaName : {"Custo":magiacusto, "dano":magiaDano, "uso":0}}
+
+    return MagiaGerada
 
 def createChar():
     global Milo
@@ -163,7 +176,7 @@ def createChar():
     sleep(0.15)
     print(Fore.LIGHTBLACK_EX + "[FATAL] ERRO 62891: FALHA DE CONEXÃO TOTAL." + Style.RESET_ALL)
     sleep(5)
-    print(Fore.MAGENTA + "Seja bem vindo ao console da Technology Freedom Rapture - TFR")
+    print(Fore.MAGENTA + "Seja bem vindo ao console da Technology Freedom Rebellion - TFR")
     sleep(3)
     print("Essa é a primeira vez que consigo com sucesso infiltrar o sistema! ISSO MAIS UM W pra TFR!!!!! ")
     sleep(3)
@@ -286,5 +299,4 @@ def createChar():
 
             
     
-
-generateRandomMagicSkill()
+print(generateRandomMagicSkill())
