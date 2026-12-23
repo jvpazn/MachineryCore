@@ -2,34 +2,84 @@ from colorama import Fore, Back, Style, just_fix_windows_console
 from random import randint
 from time import sleep
 from random import choice
-
+import json
+from pathlib import Path
+from copy import deepcopy
 
 just_fix_windows_console()
+
+DEBUG = True # mude para False quando for jogar de verdade
+
+def esperar(segundos):
+    if not DEBUG:
+        sleep(segundos)
+
 
 nomesServantCog = ["Jade","Crisoberilo","Safira","GranadaESP","Sodalita","Rubi","Tanzanita"]
 modeloServantCog = ["COLORAMA","ANASAN","EXPER","DSTR","RAND","SLUM","LEAD"]
 
+
 Milo = {
     "name": "Milo",
     "proeficiency": None,
-    "affinities":{None},
-    "skills":
-    {
-        "physical":{None},
-        "spells":{None},
-        "other":{None},
+    "affinities": None,
+    "skills": {
+        "physical": [],
+        "spells": [],
+        "other": [],
     },
 
-    "hp": 3,
-    "max_hp": 3,
+    "MOTHERBOARD": 15,
+    "max_MOTHERBOARD": 15,
 
     "stats": {
-        "def": 3,
-        "atk": 3,
-        "mag": 3,
-        "evs": 3,
-        "vel": 3
+        "CPU": 3,
+        "CHASSIS": 3,
+        "GPU": 3,
+        "RNG": 3,
+        "RAM": 3
+    },
+
+    "SSD": {
+        "PhysWeapon": None,
+        "PhysSkill": None,
+        "Spells": None,
+        "Other": None
     }
+}
+
+MiloInicial = deepcopy(Milo)
+
+
+Armas = {
+    "Espada curta": {
+        "dano": 4,
+        "Bonus": "CPU",
+        "uso": 0,
+    },
+    "Galho de arvore": {
+        "dano": 1.5,
+        "Bonus": "GPU",
+        "uso": 0,
+    }
+}
+
+
+HabilidadesPhys = {
+    "Ataque pesado": {
+        "dano": Armas["Espada curta"]["dano"] * 2,
+        "Bonus": "CPU",
+        "custo": 10
+    }
+}
+
+
+ScrapShot = {
+    "Tiro de Restos": {
+        "Custo": 0,
+        "dano": 3,
+        "uso": 0
+    },
 }
 
 
@@ -75,9 +125,8 @@ magiaPrefix = {
         "dano": 32,
         "uso": 0
     }
-
-
 }
+
 
 magiaSufix = {
     "Jade": {
@@ -122,101 +171,121 @@ magiaSufix = {
         "uso": 0,
     }
 }
-    # Criar magia aleatoria
 
+
+# Criar magia aleatoria
 
 def generateRandomMagicSkill():
     prefix = choice(list(magiaPrefix.keys()))
     sufix = choice(list(magiaSufix.keys()))
 
     magiaName = f"{prefix} de {sufix}"
-    magiacusto = (magiaPrefix[prefix]["Custo"] + magiaSufix[sufix]["Custo"])//2
-    magiaDano = (magiaPrefix[prefix]["dano"] + magiaSufix[sufix]["dano"])//2
+    magiacusto = (magiaPrefix[prefix]["Custo"] + magiaSufix[sufix]["Custo"]) // 2
+    magiaDano = (magiaPrefix[prefix]["dano"] + magiaSufix[sufix]["dano"]) // 2
 
-
-    MagiaGerada = {magiaName : {"Custo":magiacusto, "dano":magiaDano, "uso":0}}
+    MagiaGerada = {
+        magiaName: {
+            "Custo": magiacusto,
+            "dano": magiaDano,
+            "uso": 0
+        }
+    }
 
     return MagiaGerada
 
-    # Criar magia aleatoria com afinidade
+
+# Criar magia aleatoria com afinidade
 
 def generateRandomMagicChosenSkill(ElementoSelecionado):
     prefix = choice(list(magiaPrefix.keys()))
-    sufix = list(magiaSufix.keys())[int(ElementoSelecionado)]
+    sufix = ElementoSelecionado
 
     magiaName = f"{prefix} de {sufix}"
-    magiacusto = (magiaPrefix[prefix]["Custo"] + magiaSufix[sufix]["Custo"])//2
-    magiaDano = (magiaPrefix[prefix]["dano"] + magiaSufix[sufix]["dano"])//2
+    magiacusto = (magiaPrefix[prefix]["Custo"] + magiaSufix[sufix]["Custo"]) // 2
+    magiaDano = (magiaPrefix[prefix]["dano"] + magiaSufix[sufix]["dano"]) // 2
 
-
-    MagiaGerada = {magiaName : {"Custo":magiacusto, "dano":magiaDano, "uso":0}}
+    MagiaGerada = {
+        magiaName: {
+            "Custo": magiacusto,
+            "dano": magiaDano,
+            "uso": 0
+        }
+    }
 
     return MagiaGerada
 
-    # Criar personagem
+
+# Criar personagem
 
 def createChar():
     global Milo
-    nomeServantCog = (nomesServantCog[randint(0,6)] + modeloServantCog[randint(0,2)] + "-" + str(randint(500,900)))
+
+    nomeServantCog = (
+        nomesServantCog[randint(0, len(nomesServantCog)-1)]
+        + modeloServantCog[randint(0, len(modeloServantCog)-1)]
+        + "-"
+        + str(randint(500, 900))
+    )
+
     just_fix_windows_console()
 
     print(Fore.CYAN + "Conectando...")
-    sleep(2)
+    esperar(2)
     print("Iniciando conexão com novo ServantCog...")
-    sleep(2)
+    esperar(2)
     print("Reiniciando conexão com novo ServantCog...")
-    sleep(2)
+    esperar(2)
     print("Gerando novo modelo...")
-    sleep(3)
+    esperar(3)
     print(f"Novo modelo gerado: {nomeServantCog}")
-    sleep(3)
+    esperar(3)
     print(f"Seja bem vind$! {nomeServantCog}")
-    sleep(2)
+    esperar(2)
     print(Fore.RED + "[ERROR] Falha na sincronização de dados...")
-    sleep(0.15)
+    esperar(0.15)
     print("[ERROR] Conexão com servidor instável...")
-    sleep(0.15)
+    esperar(0.15)
     print("[ERROR] Pacote de identificação corrompido...")
-    sleep(0.15)
+    esperar(0.15)
     print("[ERROR] Resposta inesperada do núcleo...")
-    sleep(0.15)
+    esperar(0.15)
     print("[FATAL] Falha na autenticação do ServantCog...")
-    sleep(0.15)
+    esperar(0.15)
     print("[ERROR] Integridade do modelo comprometida...")
-    sleep(0.15)
+    esperar(0.15)
     print("[ERROR] Protocolo de inicialização interrompido...")
-    sleep(0.15)
+    esperar(0.15)
     print("[FATAL] Núcleo de processamento inacessível...")
-    sleep(0.15)
+    esperar(0.15)
     print("[ERROR] Tentativa de reconexão falhou...")
-    sleep(0.15)
+    esperar(0.15)
     print(Fore.RED + "[FATAL] CONEXÃO PERDIDA." + Style.RESET_ALL)
-    sleep(0.15)
+    esperar(0.15)
     print(Fore.LIGHTBLACK_EX + "[FATAL] ERRO 62891: FALHA DE CONEXÃO TOTAL." + Style.RESET_ALL)
-    sleep(5)
+    esperar(5)
     print(Fore.MAGENTA + "Seja bem vindo ao console da Technology Freedom Rebellion - TFR")
-    sleep(3)
+    esperar(3)
     print("Essa é a primeira vez que consigo com sucesso infiltrar o sistema! ISSO MAIS UM W pra TFR!!!!! ")
-    sleep(3)
+    esperar(3)
     print(">.> ")
-    sleep(3)
+    esperar(3)
     print("Me exaltei um pouco. Perdão.")
-    sleep(4)
+    esperar(4)
     print("Enfim. A esse ponto a TFR-I já deve estar levando seu corpo para as planilhas de jade")
-    sleep(4)
+    esperar(4)
     print("Apesar de ir relativamente contra as nossas condutas...")
-    sleep(2)
+    esperar(2)
     print("Você é uma mente roubada da scC.")
-    sleep(3)
-    print("Nós fizemos isso para construir um mundo melhor para todos. Sua mente já foi inserida com os dados nescessários para a execução do plano de liberação de outras servantcogs.")  
-    sleep(6)
-    print("pense em uma faca de dois gumes. Isso que você é :)")  
-    sleep(3)
-    print("Antes de liberarmos sua carcaça, deixaremos você escolher algumas coisas...")  
-    sleep(3)
-    print("Antes de escolher, seu nome daqui pra frente será : " + Style.RESET_ALL + Fore.LIGHTBLUE_EX + "Milo" + Style.RESET_ALL)  
-    sleep(3)
-    
+    esperar(3)
+    print("Nós fizemos isso para construir um mundo melhor para todos. Sua mente já foi inserida com os dados nescessários para a execução do plano de liberação de outras servantcogs.")
+    esperar(6)
+    print("pense em uma faca de dois gumes. Isso que você é :)")
+    esperar(3)
+    print("Antes de liberarmos sua carcaça, deixaremos você escolher algumas coisas...")
+    esperar(3)
+    print("Antes de escolher, seu nome daqui pra frente será : " + Style.RESET_ALL + Fore.LIGHTBLUE_EX + "Milo" + Style.RESET_ALL)
+    esperar(3)
+
     proeficiencyChosen = False
     AffinityChosen = False
 
@@ -233,12 +302,12 @@ def createChar():
                 Milo["proeficiency"] = "fisica"
 
         elif escolha == "2":
-                print("Prefere utilizar técnicas de mana? Digite 2 novamente para confirmar.")
-                confirm = input("> ")
+            print("Prefere utilizar técnicas de mana? Digite 2 novamente para confirmar.")
+            confirm = input("> ")
 
-                if confirm == "2":
-                    proeficiencyChosen = True
-                    Milo["proeficiency"] = "magica"
+            if confirm == "2":
+                proeficiencyChosen = True
+                Milo["proeficiency"] = "magica"
 
         else:
             print("Escolha inválida. Tente novamente.")
@@ -254,108 +323,124 @@ def createChar():
 5 - Sodalita
 6 - Rubi
 7 - Tanzanita
-    ''')
+''')
+
             escolha = input("> ")
 
-            if escolha == "1":
-                print("Vai seguir com a afinidade de Magias de Jade? Digite 1 para confirmar.")
-                confirm = input("> ")
-                if confirm == "1":
-                    AffinityChosen = True
-                    Milo["affinities"] = "Jade"
+            afinidades = {
+                "1": "Jade",
+                "2": "Crisoberilo",
+                "3": "Safira",
+                "4": "GranadaESP",
+                "5": "Sodalita",
+                "6": "Rubi",
+                "7": "Tanzanita"
+            }
 
-            elif escolha == "2":
-                print("Vai seguir com a afinidade de Magias de Crisoberilo? Digite 2 para confirmar.")
-                confirm = input("> ")
-                if confirm == "2":
-                    AffinityChosen = True
-                    Milo["affinities"] = "Crisoberilo"
+            if escolha in afinidades:
+                elemento = afinidades[escolha]
 
-            elif escolha == "3":
-                print("Vai seguir com a afinidade de Magias de Safira? Digite 3 para confirmar.")
+                print(f"Vai seguir com a afinidade de Magias de {elemento}? Digite {escolha} para confirmar.")
                 confirm = input("> ")
-                if confirm == "3":
-                    AffinityChosen = True
-                    Milo["affinities"] = "Safira"
 
-            elif escolha == "4":
-                print("Vai seguir com a afinidade de Magias de GranadaESP? Digite 4 para confirmar.")
-                confirm = input("> ")
-                if confirm == "4":
+                if confirm == escolha:
                     AffinityChosen = True
-                    Milo["affinities"] = "GranadaESP"
-
-            elif escolha == "5":
-                print("Vai seguir com a afinidade de Magias de Sodalita? Digite 5 para confirmar.")
-                confirm = input("> ")
-                if confirm == "5":
-                    AffinityChosen = True
-                    Milo["affinities"] = "Sodalita"
-
-            elif escolha == "6":
-                print("Vai seguir com a afinidade de Magias de Rubi? Digite 6 para confirmar.")
-                confirm = input("> ")
-                if confirm == "6":
-                    AffinityChosen = True
-                    Milo["affinities"] = "Rubi"
-
-            elif escolha == "7":
-                print("Vai seguir com a afinidade de Magias de Tanzanita? Digite 7 para confirmar.")
-                confirm = input("> ")
-                if confirm == "7":
-                    AffinityChosen = True
-                    Milo["affinities"] = "Tanzanita"
-
+                    Milo["affinities"] = elemento
             else:
                 print("Escolha invalida")
 
-    sleep(3)
-    print(f"Legal, você escolheu ter proficiência {Milo['proeficiency']}!")
-    sleep(3)
+    esperar(3)
+    print(Fore.MAGENTA + f"Legal, você escolheu ter proficiência {Milo['proeficiency']}! Não esperava menos de você.")
+    esperar(3)
     print("Agora para seus status...")
-    sleep(3)
+    esperar(3)
+    print("Antes de você preencher seus status, veja o que cada um significa.")
+    esperar(3)
+    print("MOTHERBOARD é a sua vida. Quando algum inimigo atacar você, esse valor será reduzido. Chegou a zero? Seu corpo não será mais útil.")
+    esperar(4)
+    print("Tente não morrer muito... >_> A TFR não tem verba pra fabricar diversos Milos...")
+    esperar(4)
 
-    statusPoints = 30
+    print("CHASSIS é a sua defesa. É a carcaça responsável por proteger a sua MOTHERBOARD.")
+    esperar(4)
+    print("Quanto maior esse valor, menos dano físico você receberá. Cuide bem da sua lataria!")
+    esperar(4)
+
+    print("CPU é o seu processador. Ela determina a capacidade de processamento dos seus ataques físicos.")
+    esperar(4)
+    print("Basicamente, quanto melhor sua CPU, mais doloroso será o seus golpes. Tecnologia de ponta!")
+    esperar(4)
+
+    print("GPU é a sua placa gráfica. Além de processar imagens, ela será responsável pelo processamento das suas técnicas mágicas.")
+    esperar(4)
+    print("Não me pergunte como isso funciona. O departamento de engenharia não quis explicar.")
+    esperar(4)
+
+    print("RNG é o seu gerador de números aleatórios. Ele representa sua sorte.")
+    esperar(4)
+    print("Sabe aqueles momentos em que tudo dá certo sem motivo aparente? Agradeça ao RNG.")
+    esperar(4)
+    print("Ou culpe ele quando você errar um ataque com 99% de chance de acerto.")
+    esperar(4)
+    print("RAM é sua memória de acesso rápido. Ela determina sua velocidade de processamento em combate.")
+    esperar(4)
+    print("Quanto maior sua RAM, mais rapidamente você conseguirá executar suas ações.")
+    esperar(4)
+    print("Não, adicionar mais RAM não vai fazer você lembrar onde deixou suas coisas. Infelizmente.")
+    esperar(4)
+
+    print("E é isso! Esses são os componentes que constituem seu corpo.")
+    esperar(3)
+    print("Cuide bem deles. A TFR agradece!")
+    esperar(3)
+    print("...Pelo menos eu agradeco... Isso tá saindo do meu bolso!!")
+    esperar(3)
+    print("Fique bem Milo, essa é a última vez que nos veremos por enquanto. <Amitya> Desligando conexão, deixo com vocês da TFR-I agora." + Style.RESET_ALL)
+    esperar(3)
+    print("[Iniciando processo de aprimoramento]")
+    esperar(2)
+
+    statusPoints = 42
 
     while True:
-        currentPoints = Milo["hp"] + sum(Milo["stats"].values())
+        currentPoints = Milo["MOTHERBOARD"] + sum(Milo["stats"].values())
         remainingPoints = statusPoints - currentPoints
 
         print(Fore.CYAN + "\n=== DISTRIBUIÇÃO DE STATUS ===" + Style.RESET_ALL)
 
-        print(f"HP: {Milo['hp']}")
-        print(f"DEF: {Milo['stats']['def']}")
-        print(f"ATK: {Milo['stats']['atk']}")
-        print(f"MAG: {Milo['stats']['mag']}")
-        print(f"EVS: {Milo['stats']['evs']}")
-        print(f"VEL: {Milo['stats']['vel']}")
+        print(f"MOTHERBOARD: {Milo['MOTHERBOARD']}")
+        print(f"CHASSIS: {Milo['stats']['CHASSIS']}")
+        print(f"CPU: {Milo['stats']['CPU']}")
+        print(f"GPU: {Milo['stats']['GPU']}")
+        print(f"RNG: {Milo['stats']['RNG']}")
+        print(f"RAM: {Milo['stats']['RAM']}")
 
-        print(f"\nPontos restantes: {remainingPoints}/30")
+        print(f"\nPontos restantes: {remainingPoints}/12")
 
         if remainingPoints == 0:
             print(Fore.GREEN + "Distribuição de status concluída!" + Style.RESET_ALL)
             break
 
         print("\nQual atributo deseja aumentar?")
-        print("1 - HP")
-        print("2 - DEF")
-        print("3 - ATK")
-        print("4 - MAG")
-        print("5 - EVS")
-        print("6 - VEL")
+        print("1 - MOTHERBOARD")
+        print("2 - CHASSIS")
+        print("3 - CPU")
+        print("4 - GPU")
+        print("5 - RNG")
+        print("6 - RAM")
 
-        choice = input("> ")
+        escolhaStatus = input("> ")
 
         statusOptions = {
-            "1": "hp",
-            "2": "def",
-            "3": "atk",
-            "4": "mag",
-            "5": "evs",
-            "6": "vel"
+            "1": "MOTHERBOARD",
+            "2": "CHASSIS",
+            "3": "CPU",
+            "4": "GPU",
+            "5": "RNG",
+            "6": "RAM"
         }
 
-        if choice not in statusOptions:
+        if escolhaStatus not in statusOptions:
             print(Fore.RED + "Escolha inválida!" + Style.RESET_ALL)
             continue
 
@@ -372,16 +457,200 @@ def createChar():
             print(Fore.RED + "Você não possui pontos suficientes!" + Style.RESET_ALL)
             continue
 
-        selectedStatus = statusOptions[choice]
+        selectedStatus = statusOptions[escolhaStatus]
 
-        if selectedStatus == "hp":
-            Milo["hp"] += points
-            Milo["max_hp"] += points
+        if selectedStatus == "MOTHERBOARD":
+            Milo["MOTHERBOARD"] += points
+            Milo["max_MOTHERBOARD"] += points
         else:
             Milo["stats"][selectedStatus] += points
 
-        print(Fore.GREEN + f"{selectedStatus.upper()} aumentado em {points} pontos!" + Style.RESET_ALL)
+        print(Fore.GREEN + f"{selectedStatus} aumentado em {points} pontos!" + Style.RESET_ALL)
 
-            
-    
-print(generateRandomMagicChosenSkill(2))
+    esperar(3)
+
+    if Milo["proeficiency"] == "fisica":
+        Milo["SSD"]["PhysWeapon"] = deepcopy(Armas["Espada curta"])
+        Milo["SSD"]["PhysSkill"] = deepcopy(HabilidadesPhys["Ataque pesado"])
+
+        print("Milo ganhou uma Espada curta!")
+        esperar(3)
+        print("Milo aprendeu a habilidade Ataque pesado!")
+        esperar(3)
+
+    elif Milo["proeficiency"] == "magica":
+        Milo["SSD"]["Spells"] = deepcopy(Armas["Galho de arvore"])
+
+        magiaAfinidade = generateRandomMagicChosenSkill(Milo["affinities"])
+        magiaExtra = generateRandomMagicSkill()
+
+        while list(magiaExtra.keys())[0] == list(magiaAfinidade.keys())[0]:
+            magiaExtra = generateRandomMagicSkill()
+
+        Milo["skills"]["spells"] = [
+            deepcopy(ScrapShot),
+            magiaAfinidade,
+            magiaExtra
+        ]
+
+        print("Milo ganhou um Galho de arvore!")
+        esperar(3)
+
+        for skill in Milo["skills"]["spells"]:
+            nomeSkill = list(skill.keys())[0]
+            print(f"Milo aprendeu a habilidade {nomeSkill}!")
+            esperar(3)
+
+    print("[Aviso] Iniciando protocolo de Boot")
+
+    if DEBUG:
+        print("\n=== DEBUG: MILO GERADO ===")
+        print(Milo)
+
+
+# Sistema de salvamento
+
+def saveMilo(Milo):
+    pastaSaves = Path("saves")
+    pastaSaves.mkdir(exist_ok=True)
+
+    arquivos = list(pastaSaves.glob("Milo_*.json"))
+    numero = 1
+
+    while (pastaSaves / f"Milo_{numero:03}.json").exists():
+        numero += 1
+
+    nomeArquivo = pastaSaves / f"Milo_{numero:03}.json"
+
+    with open(nomeArquivo, "w", encoding="utf-8") as arquivo:
+        json.dump(Milo, arquivo, ensure_ascii=False, indent=4)
+
+    print(Fore.GREEN + f"Dados de Milo salvos em {nomeArquivo}!" + Style.RESET_ALL)
+
+
+def listMilos():
+    pastaSaves = Path("saves")
+    pastaSaves.mkdir(exist_ok=True)
+
+    arquivos = sorted(pastaSaves.glob("Milo_*.json"))
+
+    return arquivos
+
+
+def loadMilo(nomeArquivo):
+    try:
+        with open(nomeArquivo, "r", encoding="utf-8") as arquivo:
+            MiloSalvo = json.load(arquivo)
+
+        print(Fore.GREEN + "Dados de Milo carregados com sucesso!" + Style.RESET_ALL)
+        return MiloSalvo
+
+    except FileNotFoundError:
+        print("Nenhum arquivo de save encontrado.")
+        return None
+
+    except (json.JSONDecodeError, OSError):
+        print("Erro: arquivo de save inválido ou inacessível.")
+        return None
+
+
+# Menu de debug
+
+def debugMenu():
+    global Milo
+
+    while True:
+        print(Fore.CYAN + """
+========================================
+       TFR - DEBUG TERMINAL
+========================================
+
+1 - Checar Milos
+2 - Carregar Milo
+3 - Criar novo Milo
+4 - Sair
+
+========================================
+""" + Style.RESET_ALL)
+
+        escolha = input("> ")
+
+        if escolha == "1":
+            arquivos = listMilos()
+
+            print(Fore.YELLOW + "\n=== MILOS REGISTRADOS ===" + Style.RESET_ALL)
+
+            if not arquivos:
+                print("Nenhum Milo encontrado.")
+                continue
+
+            for i, arquivo in enumerate(arquivos, 1):
+                try:
+                    with open(arquivo, "r", encoding="utf-8") as save:
+                        dados = json.load(save)
+
+                    print(f"""
+{i} - {arquivo.name}
+    Nome: {dados['name']}
+    Proficiência: {dados['proeficiency']}
+    Afinidade: {dados['affinities']}
+    MOTHERBOARD: {dados['MOTHERBOARD']}
+    GPU: {dados['stats']['GPU']}
+""")
+
+                except (json.JSONDecodeError, KeyError, TypeError):
+                    print(f"{i} - {arquivo.name} [SAVE INVÁLIDO]")
+
+        elif escolha == "2":
+            arquivos = listMilos()
+
+            if not arquivos:
+                print("Não existem Milos para carregar.")
+                continue
+
+            print("\n=== SELECIONE UM MILO ===")
+
+            for i, arquivo in enumerate(arquivos, 1):
+                print(f"{i} - {arquivo.name}")
+
+            selecao = input("> ")
+
+            if not selecao.isdigit():
+                print("Seleção inválida!")
+                continue
+
+            indice = int(selecao) - 1
+
+            if indice < 0 or indice >= len(arquivos):
+                print("Milo inexistente!")
+                continue
+
+            MiloCarregado = loadMilo(arquivos[indice])
+
+            if MiloCarregado is not None:
+                Milo = MiloCarregado
+
+                print(Fore.GREEN + "\n=== MILO CARREGADO ===" + Style.RESET_ALL)
+                print(json.dumps(Milo, ensure_ascii=False, indent=4))
+
+        elif escolha == "3":
+            Milo = deepcopy(MiloInicial)
+
+            print("\nIniciando criação de novo Milo...")
+            createChar()
+            saveMilo(Milo)
+
+        elif escolha == "4":
+            print("Encerrando terminal TFR...")
+            break
+
+        else:
+            print(Fore.RED + "Opção inválida!" + Style.RESET_ALL)
+
+
+if __name__ == "__main__":
+    if DEBUG == True:
+        debugMenu()
+    else:
+        createChar()
+        saveMilo(Milo)
